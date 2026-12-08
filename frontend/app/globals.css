@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+:root {
+  --raas-bg: #FFF8EF;
+  --raas-surface: #FFFFFF;
+  --raas-surface-alt: #F9EFE2;
+  --raas-nav-bg: rgba(255, 248, 239, 0.88);
+  --raas-primary: #743B46;
+  --raas-primary-hover: #5B2B35;
+  --raas-on-primary: #FFF8EF;
+  --raas-heading: #743B46;
+  --raas-secondary: #E6A447;
+  --raas-accent: #427C78;
+  --raas-terracotta: #C87555;
+  --raas-rose: #E9B9B5;
+  --raas-sage: #A8B69A;
+  --raas-gold: #D6B16D;
+  --raas-ink: #49352D;
+  --raas-ink-muted: #6E554A;
+  --raas-border: rgba(214, 177, 109, 0.45);
+  --raas-footer-bg: #49352D;
+  --raas-footer-ink: #FFF8EF;
+}
+
+@theme inline {
+  --color-maroon: var(--raas-primary);
+  --color-maroon-deep: var(--raas-primary-hover);
+  --color-gold: var(--raas-gold);
+  --color-ivory: var(--raas-surface-alt);
+  --color-forest: var(--raas-accent);
+  --color-walnut: var(--raas-ink);
+  --color-cream: var(--raas-bg);
+  --color-saffron: var(--raas-secondary);
+  --color-terracotta: var(--raas-terracotta);
+  --color-rose: var(--raas-rose);
+  --color-sage: var(--raas-sage);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-devanagari: var(--font-noto-devanagari), serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--raas-bg);
+  color: var(--raas-ink);
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  background-image:
+    radial-gradient(circle at 8% 12%, color-mix(in srgb, var(--raas-rose) 18%, transparent) 0%, transparent 38%),
+    radial-gradient(circle at 92% 18%, color-mix(in srgb, var(--raas-secondary) 14%, transparent) 0%, transparent 40%),
+    radial-gradient(circle at 80% 85%, color-mix(in srgb, var(--raas-accent) 10%, transparent) 0%, transparent 42%);
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-indic {
+  font-family: var(--font-noto-devanagari), var(--font-cormorant), serif;
+}
+
+@keyframes goldShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.raas-gold-shimmer {
+  background: linear-gradient(
+    115deg,
+    var(--raas-primary) 15%,
+    var(--raas-terracotta) 42%,
+    var(--raas-secondary) 52%,
+    var(--raas-primary) 85%
+  );
+  background-size: 220% 100%;
+  color: var(--raas-on-primary);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.raas-gold-shimmer:hover {
+  animation: goldShimmer 2.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .raas-gold-shimmer:hover {
+    animation: none;
+  }
+}
+
+.raas-parchment {
+  background-color: var(--raas-bg);
+  background-image:
+    radial-gradient(circle at 18% 20%, color-mix(in srgb, var(--raas-rose) 22%, transparent), transparent 45%),
+    radial-gradient(circle at 86% 22%, color-mix(in srgb, var(--raas-secondary) 20%, transparent), transparent 42%),
+    radial-gradient(circle at 60% 85%, color-mix(in srgb, var(--raas-sage) 18%, transparent), transparent 48%),
+    radial-gradient(color-mix(in srgb, var(--raas-ink) 5%, transparent) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+}
+
+.raas-card {
+  background-color: var(--raas-surface);
+  color: var(--raas-ink);
+  border: 1px solid var(--raas-border);
+  box-shadow: 0 12px 30px -14px rgba(32, 18, 14, 0.16);
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.raas-card:hover {
+  box-shadow: 0 20px 42px -16px rgba(32, 18, 14, 0.22);
+}
+
+.raas-surface-alt {
+  background-color: var(--raas-surface-alt);
+}
+
+.raas-heading {
+  color: var(--raas-heading);
+}
+
+.raas-muted {
+  color: var(--raas-ink-muted);
+}
+
+/* Ensure all legacy accent utilities dynamically track the active RAAS Theme & Light/Dark mode */
+[data-theme] .bg-\[\#FFFDF8\],
+[data-theme] .bg-\[\#FFF9EF\] {
+  background-color: var(--raas-surface) !important;
+}
+
+[data-theme] .bg-\[\#F3EBDD\],
+[data-theme] .bg-\[\#F3EBDD\]\/70,
+[data-theme] .bg-\[\#F3EBDD\]\/75,
+[data-theme] .bg-\[\#F3EBDD\]\/60,
+[data-theme] .bg-\[\#F3EBDD\]\/80 {
+  background-color: var(--raas-surface-alt) !important;
+}
+
+[data-theme] .bg-\[\#702D35\] {
+  background-color: var(--raas-primary) !important;
+}
+
+[data-theme] .bg-\[\#52634A\] {
+  background-color: var(--raas-accent) !important;
+}
+
+[data-theme] .text-\[\#493329\],
+[data-theme] .text-\[\#493329\]\/90,
+[data-theme] .text-\[\#493329\]\/85,
+[data-theme] .text-\[\#493329\]\/80,
+[data-theme] .text-\[\#493329\]\/75,
+[data-theme] .text-\[\#493329\]\/70 {
+  color: var(--raas-ink) !important;
+}
+
+[data-theme] .text-\[\#702D35\] {
+  color: var(--raas-heading) !important;
+}
+
+[data-theme] .text-\[\#52634A\] {
+  color: var(--raas-accent) !important;
+}
+
+[data-theme] .border-\[\#D5AE69\],
+[data-theme] .border-\[\#D5AE69\]\/70,
+[data-theme] .border-\[\#D5AE69\]\/60,
+[data-theme] .border-\[\#D5AE69\]\/50,
+[data-theme] .border-\[\#D5AE69\]\/40 {
+  border-color: var(--raas-border) !important;
+}
+
+[data-mode="dark"] input,
+[data-mode="dark"] textarea,
+[data-mode="dark"] select {
+  color: var(--raas-ink);
+  background-color: var(--raas-surface-alt);
+}
+
+/* Leaflet map overrides */
+.leaflet-container {
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  background: var(--raas-surface-alt) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--raas-surface) !important;
+  color: var(--raas-ink) !important;
+  border: 1px solid var(--raas-gold) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25) !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--raas-surface) !important;
+}
