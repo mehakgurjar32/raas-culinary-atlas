@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RAAS – The Culinary Atlas of India
 
 **Tagline:** *Every Flavour Has a Homeland.*
@@ -86,3 +87,7 @@ When optional third-party API keys are not configured in `.env`:
 - **Media Uploads**: Stores validated image uploads locally in `backend/uploads/`. Add `CLOUDINARY_*` keys for Cloudinary CDN storage.
 - **Workers & Email**: Falls back to in-process intervals and development console/response preview URLs when `REDIS_URL` or `SMTP_HOST` are unset.
 - **Sample Data Notice**: Curated demonstration restaurants are explicitly flagged `isSampleData: true` (`Sample Curated Data`) so sample listings are never misrepresented as verified real-world businesses.
+=======
+# raas-culinary-atlas
+An interactive culinary discovery platform celebrating India's regional cuisines, food heritage, cultural stories, restaurant discovery, and AI-powered food recommendations.
+>>>>>>> 463493207bb536c2aa279ae0d95aa35943b83604
