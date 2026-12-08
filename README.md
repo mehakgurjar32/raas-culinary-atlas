@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # RAAS – The Culinary Atlas of India
 
 **Tagline:** *Every Flavour Has a Homeland.*
@@ -90,4 +89,4 @@ When optional third-party API keys are not configured in `.env`:
 =======
 # raas-culinary-atlas
 An interactive culinary discovery platform celebrating India's regional cuisines, food heritage, cultural stories, restaurant discovery, and AI-powered food recommendations.
->>>>>>> 463493207bb536c2aa279ae0d95aa35943b83604
+
